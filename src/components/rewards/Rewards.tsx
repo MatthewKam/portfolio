@@ -38,10 +38,10 @@ const RIM: Record<string, string> = {
 	referrals: "REFERRALS",
 	"vejo-bundles-headless": "BUNDLES",
 	"ad-exchange-dashboards": "DASHBOARDS",
-	[BONUS.slug]: "SIDE PROJECT",
+	[BONUS.slug]: "SPRIG",
 };
 const BONUS_TITLE = sideProject.title;
-const BLACK_PERK = "First in line for the Household beta.";
+const BLACK_PERK = "First to play Paws & Paths, before it’s out.";
 
 const RESUME = "/resume.pdf";
 const LINKEDIN = "https://www.linkedin.com/in/mattkam/";
@@ -387,7 +387,7 @@ export default function Rewards({
 				<h2 id="rw-earn-title">Ways to earn</h2>
 				<p className="rw-lede">
 					Each case study has a working demo inside. Open one and it stamps your
-					card. The side project counts double.
+					card. Sprig counts double.
 				</p>
 				<ol className="rw-list">
 					{work.map((w, i) => {
@@ -416,7 +416,7 @@ export default function Rewards({
 							</span>
 							<span className="rw-what">
 								<strong>{BONUS_TITLE}</strong>
-								<span>Side project · in progress</span>
+								<span>Side project · {sideProject.status.toLowerCase()}</span>
 							</span>
 							<span
 								className={`rw-pts ${m?.stamps.includes(BONUS.slug) ? "is-got" : ""}`}
@@ -489,20 +489,20 @@ export default function Rewards({
 							at: "All",
 							open: black,
 							fill: 0,
-							title: "Black card: the Household beta",
+							title: "Black card: Paws & Paths early access",
 							body:
 								black && m ? (
 									<span>
 										You opened all {everything.length}. Message me on{" "}
 										<a href={LINKEDIN}>LinkedIn</a> with member no.{" "}
-										<b>{m.number}</b> and you're first in line when the
-										Household beta opens.
+										<b>{m.number}</b> and you'll get Paws & Paths before it's
+										out.
 									</span>
 								) : (
 									<span>
-										Open all {everything.length}, the side project included,
+										Open all {everything.length}, Sprig included,
 										even after the card is full. The card turns black, and
-										you're first in line for the Household beta.
+										you get Paws & Paths before it's out.
 									</span>
 								),
 						},

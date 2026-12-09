@@ -1,14 +1,23 @@
 ---
 /** "Selected work" list, shared by the home page. */
 import { getCollection } from 'astro:content';
-import { sideProject } from '../data/sideProject';
+import { sideProjects } from '../data/sideProject';
 
 const work = (await getCollection('work', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 ---
 <section id="work" class="wrap work" aria-labelledby="work-title" data-x="WorkList.astro">
-  <h2 id="work-title">Selected work<span>(click one to see a demo)</span></h2>
+  <h2 id="work-title">Selected work<span>(click one to see more)</span></h2>
   <ul class="work-list">
+    {sideProjects.map((p) => (
+      <li>
+        <a href={p.href}>
+          <span class="meta">{p.company}, {p.years}</span>
+          <span class="title">{p.title}<span class="go" aria-hidden="true">→</span></span>
+          <span class="summary">{p.summary}</span>
+        </a>
+      </li>
+    ))}
     {work.map((item) => (
       <li>
         <a href={`/work/${item.id}`}>
@@ -18,13 +27,6 @@ const work = (await getCollection('work', ({ data }) => !data.draft))
         </a>
       </li>
     ))}
-    <li>
-      <a href={sideProject.href}>
-        <span class="meta">{sideProject.company}, {sideProject.years}</span>
-        <span class="title">{sideProject.title}<span class="go" aria-hidden="true">→</span></span>
-        <span class="summary">{sideProject.summary}</span>
-      </a>
-    </li>
   </ul>
 </section>
 

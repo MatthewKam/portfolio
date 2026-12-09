@@ -12,7 +12,7 @@ export const MILESTONES = [
   { at: 5, tier: 'Gold', reward: 'Card complete. Contact unlocked' },
 ] as const;
 
-// The side project (pages/household.astro) is worth two stamps.
+// Sprig, the side project (pages/household.astro), is worth two stamps.
 export const BONUS = { slug: 'household', worth: 2 } as const;
 const worth = (slug: string) => (slug === BONUS.slug ? BONUS.worth : 1);
 /** Stamps on the card, in the order earned, with the bonus taking two slots. */

@@ -1,0 +1,146 @@
+---
+/**
+ * Paws & Paths, the puzzle game: phone screenshots with notes. Not on the
+ * rewards card (only the case studies and Sprig are).
+ */
+import Base from '../layouts/Base.astro';
+import BackLink from '../components/BackLink.astro';
+import { pawsAndPaths } from '../data/sideProject';
+
+const features = [
+  {
+    id: 'playing', title: 'The puzzle',
+    text: [
+      'Draw one trail through every tile, passing the numbered stops in order. Walls block the way, and every puzzle has exactly one solution.',
+      'A wrong step costs a bone, and you have three. Hints, an answer and undo are there when you’re stuck.',
+    ],
+  },
+  {
+    id: 'home', title: 'Daily trails',
+    text: [
+      'One trail a day for each of six levels, from Easy at 5×5 to Top Dog at 10×10. Every player gets the same puzzles.',
+      'Pick Team Dog or Team Cat, keep a daily streak going, and work through the campaign at your own pace.',
+    ],
+  },
+  {
+    id: 'leagues', title: 'Weekly leagues',
+    text: [
+      'Wins earn points, and each week players move up or down through leagues, from Footpath to Meadow to Woodland and beyond.',
+      'The server checks and scores every game, so the rankings stay fair.',
+    ],
+  },
+];
+const shots = [
+  { src: '/paws/top-dog.jpg', alt: 'A solved Daily Top Dog puzzle: one trail winds through all 100 tiles of a 10×10 board, past 18 numbered stops and around the walls, finished in 8:32', caption: 'Top Dog, solved' },
+  { src: '/paws/win.jpg', alt: 'A win screen: a cheering dog, a 5-win streak multiplier, points earned and the league standings', caption: 'A win' },
+  { src: '/paws/trail-dash.jpg', alt: 'Trail Dash bonus round: solve 4 trails before a 1:30 clock runs out', caption: 'Trail Dash' },
+  { src: '/paws/hide-seek.jpg', alt: 'Hide & Seek bonus round: the numbered stops show for a few seconds, then hide', caption: 'Hide & Seek' },
+  { src: '/paws/rankings.jpg', alt: 'The weekly leaderboard for the Meadow League', caption: 'Leaderboard' },
+];
+---
+<Base title="Paws & Paths" description="Paws & Paths, Matt Kam's cozy trail puzzle game for iOS and Android. In App Store review.">
+  <article class="wrap case pp">
+    <header>
+      <BackLink />
+      <p class="kicker">Side project · <span class="review">In App Store review</span></p>
+      <h1>Paws &amp; Paths</h1>
+      <p class="summary">A cozy trail puzzle game for iOS and Android. Team Dog or Team Cat: your call.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Founder and engineer: design, game, backend</dd></div>
+        <div><dt>When</dt><dd>Since Nov 2026</dd></div>
+        <div><dt>Runs on</dt><dd>iPhone and Android</dd></div>
+        <div><dt>Stack</dt><dd>TypeScript, React Native, Expo, Supabase</dd></div>
+      </dl>
+    </header>
+
+    <ol class="features">
+      {features.map((f, i) => (
+        <li class="feature" aria-labelledby={`pp-${f.id}`}>
+          <div class="phone">
+            <img src={`/paws/${f.id}.jpg`} alt="" width="603" height="1311" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          </div>
+          <div class="feature-text">
+            <p class="feature-n">{String(i + 1).padStart(2, '0')}</p>
+            <h2 id={`pp-${f.id}`}>{f.title}</h2>
+            {f.text.map((t) => <p>{t}</p>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="prose">
+      <h2>How it's built</h2>
+      <ul>
+        <li>A puzzle solver and a generator that proves every level has exactly one solution before it ships.</li>
+        <li>One app for iOS and Android in React Native with Expo, with over-the-air updates to testers.</li>
+        <li>Weekly leagues on Supabase: Edge Functions check and score every game, and the database works out rankings and promotions.</li>
+      </ul>
+    </div>
+
+    <section class="shots" aria-labelledby="pp-shots-title">
+      <h2 id="pp-shots-title">More screens</h2>
+      <ul>
+        {shots.map((s) => (
+          <li><figure><img src={s.src} alt={s.alt} width="603" height="1311" loading="lazy" decoding="async" /><figcaption>{s.caption}</figcaption></figure></li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="pp-links"><a class="cta" href={pawsAndPaths.url} target="_blank" rel="noopener noreferrer">More at tayno-labs.com</a></p>
+  </article>
+</Base>
+
+<style>
+  .case { padding-top: 3rem; padding-bottom: 2rem; }
+  .kicker {
+    margin: 1.5rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: var(--step--1);
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  /* A half-filled dot for "in review", alongside the words. */
+  .review::before {
+    content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%;
+    border: 2px solid var(--lamp); background: linear-gradient(90deg, var(--lamp) 50%, transparent 50%); vertical-align: 0.02em;
+  }
+  h1 { font-size: var(--step-5); margin-top: 0.5rem; letter-spacing: -0.03em; }
+  .summary { font-size: var(--step-1); max-width: 40ch; color: var(--ink-soft); }
+  .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1.25rem 2rem; margin: 2.5rem 0 4rem; padding: 1.5rem 0;
+    border-block: 1px solid var(--mist-deep);
+  }
+  dt { font-family: var(--font-display); font-size: var(--step--1); color: var(--ink-soft); }
+  dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 500; }
+
+  /* Phone and notes side by side, alternating sides; stacked on narrow screens. */
+  .features { list-style: none; margin: 0 0 5rem; padding: 0; display: grid; gap: clamp(3.5rem, 8vw, 6rem); }
+  .feature { display: grid; gap: 1.5rem; align-items: center; justify-items: center; }
+  @media (min-width: 46rem) {
+    .feature { grid-template-columns: minmax(0, 20rem) 1fr; gap: clamp(2rem, 5vw, 4.5rem); justify-items: stretch; }
+    .feature:nth-child(even) { grid-template-columns: 1fr minmax(0, 20rem); }
+    .feature:nth-child(even) .phone { order: 2; }
+  }
+  .feature-n { margin: 0; font: 600 var(--step--1) ui-monospace, 'SF Mono', Menlo, monospace; color: var(--ink-soft); }
+  .feature-text h2 { font-size: var(--step-3); margin: 0.2rem 0 0.8rem; letter-spacing: -0.02em; }
+  .feature-text p:not(.feature-n) { max-width: 42ch; color: var(--ink-soft); margin: 0 0 0.8rem; }
+
+  /* A phone bezel, since the game lives on one. */
+  .phone {
+    width: min(100%, 20rem); padding: 0.55rem; border-radius: 2.6rem;
+    background: #1a1d22; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 2.1rem; background: #221e19; }
+
+  .shots { margin-top: 3.5rem; }
+  .shots h2 { font-size: var(--step-2); margin-bottom: 1.25rem; }
+  .shots ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--mist-deep); }
+  figcaption { font-family: var(--font-display); font-size: var(--step--1); color: var(--ink-soft); margin-top: 0.5rem; }
+
+  .pp-links { margin: 3rem 0 0; }
+  .cta {
+    display: inline-block; font-family: var(--font-display); font-weight: 600;
+    background: var(--ink); color: var(--mist); padding: 0.8rem 1.4rem; border-radius: 999px; text-decoration: none;
+  }
+  .cta:hover { color: var(--mist); background: var(--pine); }
+</style>

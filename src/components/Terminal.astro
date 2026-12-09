@@ -8,14 +8,14 @@
 import { getCollection } from 'astro:content';
 import { roles, skills } from '../data/career';
 import { contactLinks } from '../data/contact';
-import { sideProject } from '../data/sideProject';
+import { sideProjects } from '../data/sideProject';
 
 const work = [
+  // Listed first, before the case studies.
+  ...sideProjects.map(({ slug, href, title, company, years, summary }) => ({ slug, href, title, company, years, summary })),
   ...(await getCollection('work', ({ data }) => !data.draft))
     .sort((a, b) => a.data.order - b.data.order)
     .map((w) => ({ slug: w.id, href: `/work/${w.id}`, title: w.data.title, company: w.data.company, years: w.data.years, summary: w.data.summary })),
-  // Listed last, after the case studies.
-  { slug: sideProject.slug, href: sideProject.href, title: sideProject.title, company: sideProject.company, years: sideProject.years, summary: sideProject.summary },
 ];
 
 const data = {
@@ -177,7 +177,7 @@ const data = {
         },
       },
       work: {
-        help: 'case studies with live demos, plus the side project',
+        help: 'case studies with live demos, plus the side projects',
         run: () => {
           data.work.forEach((w, i) => print([dim(`${i + 1}. `), pad(w.title, 34), dim(`${w.company}, ${w.years}`)]));
           print([dim('Open one: '), cmd('open 1'), dim(' or '), cmd(`open ${data.work[0]?.slug ?? ''}`)]);

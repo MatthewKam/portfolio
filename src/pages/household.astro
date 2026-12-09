@@ -1,14 +1,14 @@
 ---
 /**
- * The side project: a snapshot of what's built so far, as looping clips with
- * notes, rather than a hands-on demo like the case studies. Worth two stamps on
- * the rewards card (BONUS in components/rewards/membership.ts).
+ * Sprig, the family app: looping clips with notes, rather than a hands-on demo
+ * like the case studies. The route keeps its working-title slug so rewards
+ * stamps still count; worth two (BONUS in components/rewards/membership.ts).
  */
 import Base from '../layouts/Base.astro';
 import StampOnVisit from '../components/rewards/StampOnVisit.astro';
 import BackLink from '../components/BackLink.astro';
+import { sideProject } from '../data/sideProject';
 
-const REPO = 'https://github.com/MatthewKam/house-calendar';
 const features = [
   {
     id: 'calendar', title: 'Calendar',
@@ -45,20 +45,21 @@ const shots = [
   { src: '/household/lists.jpg', alt: 'Shared lists synced from Apple Reminders', caption: 'Shared lists' },
 ];
 ---
-<Base title="Household (working title)" description="Matt Kam's side project: a family calendar for the wall and everyone's phone, with kids' tasks, reward jars and a photo album.">
+<Base title="Sprig" description="Sprig, Matt Kam's family calendar app with kids' tasks, stars and reward jars. Live on the web and the App Store.">
   <article class="wrap case hh">
     <header>
       <BackLink />
-      <p class="kicker">Side project · in progress</p>
-      <h1>Household <span>(working title)</span></h1>
-      <p class="summary">A family calendar for the wall and everyone's phone, with kids' tasks, reward jars and a photo album.</p>
+      <p class="kicker">Side project · <span class="live">Live</span></p>
+      <h1>Sprig</h1>
+      <p class="summary">A family calendar app with kids' tasks, stars and reward jars, for the wall and everyone's phone.</p>
+      <p class="hh-links top"><a class="cta" href={sideProject.url} target="_blank" rel="noopener noreferrer">Try Sprig at sprig-family.com</a></p>
       <dl class="facts">
         <div><dt>Role</dt><dd>Everything: design, frontend, backend</dd></div>
-        <div><dt>When</dt><dd>Since Oct 2026</dd></div>
-        <div><dt>Runs on</dt><dd>A wall tablet, plus everyone's phone</dd></div>
-        <div><dt>Stack</dt><dd>React, TypeScript, Fastify, SQLite, Fly.io</dd></div>
+        <div><dt>When</dt><dd>Since Sep 2026</dd></div>
+        <div><dt>Runs on</dt><dd>The web, plus the App Store for iPhone, iPad and Mac</dd></div>
+        <div><dt>Stack</dt><dd>React, TypeScript, Capacitor, Fastify, SQLite, Claude API</dd></div>
       </dl>
-      <p class="note">A look at what's built so far. The people, events and photos in these clips are made up.</p>
+      <p class="note">The people, events and photos in these clips are made up.</p>
     </header>
 
     <ol class="features">
@@ -93,6 +94,8 @@ const shots = [
         <li>iCloud calendars and Apple Reminders lists sync two ways over CalDAV; Google Calendar connects per person.</li>
         <li>Sign in with Apple, Google or a code sent by email; no passwords. Guardians, kids and the wall display each get the right access, and the wall unlocks with a parent's PIN.</li>
         <li>Built for a touch screen first: big targets, a night mode, and a screen saver that shows photos, the time and what's next.</li>
+        <li>Shipped to the App Store for iPhone, iPad and Mac by wrapping the web app with Capacitor.</li>
+        <li>AI features on the Claude API: add events from a photo of a flyer or by saying them, and save recipes from websites or cookbook photos.</li>
       </ul>
     </div>
 
@@ -105,7 +108,7 @@ const shots = [
       </ul>
     </section>
 
-    <p class="hh-links"><a class="cta" href={REPO} target="_blank" rel="noopener noreferrer">See the code on GitHub</a></p>
+    <p class="hh-links"><a class="cta" href={sideProject.url} target="_blank" rel="noopener noreferrer">Try Sprig at sprig-family.com</a></p>
   </article>
   <StampOnVisit slug="household" />
 </Base>
@@ -133,7 +136,9 @@ const shots = [
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
   }
   h1 { font-size: var(--step-5); margin-top: 0.5rem; letter-spacing: -0.03em; }
-  h1 span { font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; }
+  /* "Live" gets a dot as well as the word, so it never rests on color alone. */
+  .live { color: var(--pine); }
+  .live::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%; background: currentColor; vertical-align: 0.08em; }
   .summary { font-size: var(--step-1); max-width: 40ch; color: var(--ink-soft); }
   .facts {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -173,6 +178,7 @@ const shots = [
   figcaption { font-family: var(--font-display); font-size: var(--step--1); color: var(--ink-soft); margin-top: 0.5rem; }
 
   .hh-links { margin: 3rem 0 0; }
+  .hh-links.top { margin: 1.5rem 0 0; }
   .cta {
     display: inline-block; font-family: var(--font-display); font-weight: 600;
     background: var(--ink); color: var(--mist); padding: 0.8rem 1.4rem; border-radius: 999px; text-decoration: none;
