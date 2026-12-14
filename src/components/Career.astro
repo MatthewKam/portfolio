@@ -5,7 +5,7 @@
  * All content comes from src/data/career.ts.
  */
 import { getCollection } from 'astro:content';
-import { roles, stackRows, skills, type Role } from '../data/career';
+import { roles, projects, stackRows, skills, type Role } from '../data/career';
 
 const work = await getCollection('work', ({ data }) => !data.draft);
 const workTitle = Object.fromEntries(work.map((w) => [w.id, w.data.title]));
@@ -50,7 +50,11 @@ const range = (r: Role) =>
 // Bars too short to hold their duration leave it to the dates line.
 const roomy = (r: Role) => months(endOf(r)) - months(r.start) + 1 >= 30;
 
-const ordered = [...roles].sort((a, b) => months(b.start) - months(a.start));
+const newestFirst = (a: Role, b: Role) => months(b.start) - months(a.start);
+const groups = [
+  { heading: null, rows: [...roles].sort(newestFirst) },
+  { heading: 'Projects', rows: [...projects].sort(newestFirst) },
+];
 const nowPos = pct(months(nowYM) + 0.5);
 
 const stack = stackRows.map((tool) => ({
@@ -77,7 +81,9 @@ const stack = stackRows.map((tool) => ({
       </div>
     </div>
 
-    {ordered.map((r) => (
+    {groups.map(({ heading, rows }) => (<>
+    {heading && <h3 class="sub projects-sub">{heading}</h3>}
+    {rows.map((r) => (
       <details class:list={['row role', r.kind]} name="role">
         <summary>
           <span class="label">
@@ -112,9 +118,11 @@ const stack = stackRows.map((tool) => ({
               ))}
             </p>
           ) : null}
+          {r.href && <p class="case-links"><a href={r.href}>More about {r.company}</a></p>}
         </div>
       </details>
     ))}
+    </>))}
 
     <h3 class="sub">Stack over time</h3>
     {stack.map(({ tool, uses }) => (
@@ -161,7 +169,8 @@ const stack = stackRows.map((tool) => ({
     .chart { --label: 1fr; }
     .row > summary { grid-template-columns: 1fr; }
     /* Phones get the point, not the picture: roles as a list with dates; the skills below cover the stack. */
-    .chart :is(.row.axis, .track, .sub, .row.tool) { display: none; }
+    .chart :is(.row.axis, .track, .row.tool) { display: none; }
+    .chart .sub:not(.projects-sub) { display: none; }
     .career .skills { margin-top: 2.5rem; padding-top: 0; border-top: 0; }
   }
 
@@ -203,7 +212,7 @@ const stack = stackRows.map((tool) => ({
   .education .bar { background: var(--lamp); top: 0.35rem; bottom: 0.35rem; width: 1.05rem !important; transform: translateX(-25%); }
 
   .role { border-top: 1px solid var(--mist-deep); }
-  .role:last-of-type { border-bottom: 1px solid var(--mist-deep); }
+  .role:last-of-type, .role:has(+ .sub) { border-bottom: 1px solid var(--mist-deep); }
   summary {
     list-style: none; cursor: pointer; padding-block: 1rem;
     position: relative;
@@ -225,6 +234,8 @@ const stack = stackRows.map((tool) => ({
   summary:hover .company { color: var(--pine); }
   summary:hover .bar { background: var(--pine); }
   .freelance summary:hover .bar { background: var(--ink); }
+  .project .bar { background: var(--pine); }
+  .project summary:hover .bar { background: var(--ink); }
 
   .detail { padding: 0 0 1.75rem calc(var(--label) + 1.25rem); max-width: calc(var(--label) + 1.25rem + var(--measure)); }
   @media (max-width: 44rem) { .detail { padding-left: 1.6rem; } }

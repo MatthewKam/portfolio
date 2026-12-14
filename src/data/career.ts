@@ -10,7 +10,7 @@ export interface Role {
   location?: string;
   start: string;
   end: string | null;
-  kind: 'job' | 'freelance' | 'education';
+  kind: 'job' | 'freelance' | 'education' | 'project';
   summary: string;
   highlights: string[];
   stack: string[];
@@ -18,13 +18,15 @@ export interface Role {
   toolDates?: Record<string, [string, string]>;
   /** slugs in src/content/work */
   work?: string[];
+  /** A project's own page on this site. */
+  href?: string;
 }
 
 export const roles: Role[] = [
   {
     id: 'recharge',
     company: 'Recharge',
-    title: 'Frontend Software Engineer',
+    title: 'Frontend Engineer · Tech Lead, Punch Cards',
     location: 'Santa Monica, CA (Remote)',
     start: '2022-02',
     end: '2026-08',
@@ -44,7 +46,7 @@ export const roles: Role[] = [
     id: 'vejo',
     company: 'Vejo, Inc.',
     title: 'Front End Engineer → Senior',
-    location: 'Santa Monica, CA (Remote)',
+    location: 'Remote',
     start: '2020-09',
     end: '2022-01',
     kind: 'job',
@@ -62,7 +64,7 @@ export const roles: Role[] = [
     id: 'ad-exchange',
     company: 'Ad Exchange Group',
     title: 'Front End Developer → Senior',
-    location: 'Costa Mesa / Irvine, CA (Hybrid)',
+    location: 'Irvine, CA',
     start: '2014-11',
     end: '2019-10',
     kind: 'job',
@@ -104,12 +106,51 @@ export const roles: Role[] = [
   },
 ];
 
+/** Side projects, shown as their own group under the roles. */
+export const projects: Role[] = [
+  {
+    id: 'sprig',
+    company: 'Sprig',
+    title: 'Family organizer · Live on the App Store',
+    start: '2026-10',
+    end: null,
+    kind: 'project',
+    summary: 'Family organizer for iPhone, iPad and the web. Designed, built and shipped; Android coming soon.',
+    highlights: [
+      "Went from first commit to the App Store in six weeks, built around my family's own pain points: weekend planning, kids' routines, dinners. A public demo family lets anyone try it.",
+      'Designed for little kids: picture-based routines and big tap targets for ages 2–6, confetti, reward jars and a PIN-locked kid mode.',
+      'iCloud and Google Calendar sync, per-event privacy, drive-time "leave by" alerts and a swipeable phone week view.',
+      'AI capture: the Claude API turns a flyer photo or spoken note into events, validated with Zod and approved by a parent.',
+      'React 19, TypeScript and Capacitor (iOS); Fastify and SQLite on Fly.io with Litestream backups; about 100 test files.',
+    ],
+    stack: ['React', 'TypeScript', 'Capacitor', 'Fastify', 'SQLite', 'Claude API'],
+    href: '/household',
+  },
+  {
+    id: 'paws-and-paths',
+    company: 'Paws & Paths',
+    title: 'Puzzle game · Live on the App Store',
+    start: '2026-11',
+    end: null,
+    kind: 'project',
+    summary: 'Path-drawing puzzle game with cat and dog sides. Live on the App Store; Android coming soon.',
+    highlights: [
+      'Draw one trail through every tile, passing the numbered stops in order. A puzzle generator and solver prove every level has exactly one solution before it ships.',
+      'Daily trails at six levels, from Easy at 5×5 to Top Dog at 10×10, plus a campaign, daily streaks and Team Dog or Team Cat.',
+      'Bonus rounds that earn points to level up: Trail Dash, where you beat the clock to finish 4 trails in a row, and Hide & Seek, where the numbered stops hide after a beat and you feel your way through or remember where they were.',
+      'Weekly leagues on Supabase: Edge Functions check and score every game, and players move up or down from Footpath to Meadow to Woodland and beyond.',
+    ],
+    stack: ['TypeScript', 'React Native', 'Expo', 'Supabase'],
+    href: '/paws-and-paths',
+  },
+];
+
 /** Tools shown on the "stack over time" rows, in display order. */
 export const stackRows = ['TypeScript', 'React', 'Vue', 'Flutter', 'AngularJS', 'Liquid', 'PHP'];
 
 export const skills: Record<string, string[]> = {
-  'Languages & frameworks': ['TypeScript', 'JavaScript', 'React', 'Vue', 'AngularJS', 'HTML/CSS/SCSS', 'REST APIs'],
-  'Testing & quality': ['Jest', 'Vitest', 'A/B testing', 'Code review', 'Git', 'Agile'],
-  'Platforms & backend': ['Shopify', 'Liquid', 'Flutter', 'PHP', 'Ruby on Rails', 'Python'],
-  'Analytics & design': ['Google Analytics', 'Optimizely', 'UX/UI design', 'Illustrator', 'Photoshop'],
+  Frontend: ['TypeScript', 'React', 'JavaScript', 'Remix', 'Next.js', 'Vue', 'Tailwind', 'HTML5', 'CSS3/SCSS', 'REST', 'GraphQL'],
+  Design: ['UX/UI design', 'Design systems', 'Component libraries', 'Storybook', 'Accessibility (WCAG)', 'Prototyping'],
+  'Quality & tooling': ['Vitest', 'Jest', 'Core Web Vitals', 'CI/CD (GitHub Actions)', 'A/B testing', 'Turborepo', 'Claude API', 'Claude Code'],
+  Platforms: ['Shopify', 'Liquid', 'Node.js (Fastify)', 'SQLite', 'Capacitor (iOS)', 'Flutter', 'PHP', 'Ruby on Rails', 'Python'],
 };

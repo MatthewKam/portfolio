@@ -11,7 +11,13 @@ import LiveTabs from '../components/live/LiveTabs.tsx';
         public data, with no fake numbers to fall back on.
       </p>
     </header>
-    <LiveTabs client:load />
+    <p class="down" data-live-down hidden>
+      The live data isn't coming through right now, so there's nothing real to show.
+      Try again in a few minutes, or <a href="/">head back home</a>.
+    </p>
+    <div data-live-up>
+      <LiveTabs client:load />
+    </div>
     <details class="notes">
       <summary>How it holds up</summary>
       <p>
@@ -27,7 +33,19 @@ import LiveTabs from '../components/live/LiveTabs.tsx';
   </div>
 </Base>
 
+<script>
+  import { checkLive } from '../components/live/health';
+
+  // Someone can still land here from an old link while the sources are down: say so instead of empty charts.
+  checkLive().then((ok) => {
+    if (ok) return;
+    document.querySelector<HTMLElement>('[data-live-up]')?.setAttribute('hidden', '');
+    document.querySelector<HTMLElement>('[data-live-down]')?.removeAttribute('hidden');
+  });
+</script>
+
 <style>
+  .down { font-size: var(--step-1); max-width: 44ch; padding: 1.5rem 0; border-block: 1px solid var(--mist-deep); }
   .live { padding-top: 3rem; }
   h1 { font-size: var(--step-5); letter-spacing: -0.03em; }
   .lede { font-size: var(--step-1); line-height: 1.4; max-width: 44ch; color: var(--ink-soft); margin: 0 0 2rem; }

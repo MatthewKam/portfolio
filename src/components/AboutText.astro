@@ -1,5 +1,6 @@
 ---
 /** About copy, shared by /about and the home page. */
+import { sideProjects } from '../data/sideProject';
 ---
 <div class="prose" data-x="AboutText.astro">
   <p>
@@ -7,10 +8,17 @@
     scoping features with product and backend, then sweating the states nobody drew.
   </p>
   <p>
-    Most recently I spent almost five years on the rewards and loyalty team at Recharge,
-    shipping memberships, punch cards and cancellation prevention in both Vue and React.
+    Most recently I spent four and a half years at Recharge leading subscription, loyalty
+    and retention features: tech lead on Punch Cards, plus Cancellation Prevention, Failed
+    Payment Recovery and Referrals, across Vue and React.
     Before that: Vejo (Flutter, Shopify Liquid), Ad Exchange Group (React dashboards,
     Shopify themes, PHP sales funnels), and freelance work since 2014.
   </p>
+  <p>Right now I'm building my own apps under Tayno Labs:</p>
+  <ul>
+    {sideProjects.map((p) => (
+      <li><a href={p.href}>{p.title}</a>: {p.summary}</li>
+    ))}
+  </ul>
   <p><a href="/resume.pdf">Résumé (PDF)</a></p>
 </div>

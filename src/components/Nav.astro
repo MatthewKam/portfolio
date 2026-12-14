@@ -20,9 +20,13 @@ const views = [{ id: 'rewards', label: 'Rewards view' }, { id: 'receipt', label:
     </a>
     <ul class="links" id="nav-links">
       {links.map((l) => (
-        <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+        <li data-live-link={l.href === '/live' ? '' : undefined} hidden={l.href === '/live'}><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
+    <script is:inline>
+      // Show Live before first paint if this session already knows its data is up (see live/health.ts).
+      try { const s = JSON.parse(sessionStorage.getItem('live-health')); if (s && s.ok && Date.now() - s.at < 600000) document.querySelectorAll('[data-live-link]').forEach((el) => { el.hidden = false; }); } catch {}
+    </script>
     <ul class="tools">
       {views.map((v) => (
         <li>
@@ -60,6 +64,13 @@ const views = [{ id: 'rewards', label: 'Rewards view' }, { id: 'receipt', label:
 </header>
 
 <script>
+  import { checkLive } from './live/health';
+
+  // Live is only linked once its data checks out; until then (or if it's down) the link stays hidden.
+  checkLive().then((ok) => {
+    document.querySelectorAll<HTMLElement>('[data-live-link]').forEach((el) => { el.hidden = !ok; });
+  });
+
   // Quiet at the top of the page; solid as soon as content can scroll under it.
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   const firm = () => nav?.classList.toggle('is-solid', window.scrollY > 4);

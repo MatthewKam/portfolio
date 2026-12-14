@@ -23,6 +23,14 @@ const features = [
     ],
   },
   {
+    id: 'trail-dash', title: 'Bonus rounds',
+    text: [
+      'Trail Dash: beat the clock and finish 4 trails in a row.',
+      'Hide & Seek: the numbered stops hide after a beat, so you feel your way through or remember where they were.',
+      'Both earn points to help you level up.',
+    ],
+  },
+  {
     id: 'leagues', title: 'Weekly leagues',
     text: [
       'Wins earn points, and each week players move up or down through leagues, from Footpath to Meadow to Woodland and beyond.',
@@ -33,22 +41,21 @@ const features = [
 const shots = [
   { src: '/paws/top-dog.jpg', alt: 'A solved Daily Top Dog puzzle: one trail winds through all 100 tiles of a 10×10 board, past 18 numbered stops and around the walls, finished in 8:32', caption: 'Top Dog, solved' },
   { src: '/paws/win.jpg', alt: 'A win screen: a cheering dog, a 5-win streak multiplier, points earned and the league standings', caption: 'A win' },
-  { src: '/paws/trail-dash.jpg', alt: 'Trail Dash bonus round: solve 4 trails before a 1:30 clock runs out', caption: 'Trail Dash' },
   { src: '/paws/hide-seek.jpg', alt: 'Hide & Seek bonus round: the numbered stops show for a few seconds, then hide', caption: 'Hide & Seek' },
   { src: '/paws/rankings.jpg', alt: 'The weekly leaderboard for the Meadow League', caption: 'Leaderboard' },
 ];
 ---
-<Base title="Paws & Paths" description="Paws & Paths, Matt Kam's cozy trail puzzle game for iOS and Android. In App Store review.">
+<Base title="Paws & Paths" description="Paws & Paths, Matt Kam's cozy trail puzzle game. Live on the App Store, Android coming soon.">
   <article class="wrap case pp">
     <header>
       <BackLink />
-      <p class="kicker">Side project · <span class="review">In App Store review</span></p>
+      <p class="kicker">Side project · <span class="live">Live</span></p>
       <h1>Paws &amp; Paths</h1>
-      <p class="summary">A cozy trail puzzle game for iOS and Android. Team Dog or Team Cat: your call.</p>
+      <p class="summary">A cozy trail puzzle game for iPhone, with Android coming soon. Team Dog or Team Cat: your call.</p>
       <dl class="facts">
         <div><dt>Role</dt><dd>Founder and engineer: design, game, backend</dd></div>
         <div><dt>When</dt><dd>Since Nov 2026</dd></div>
-        <div><dt>Runs on</dt><dd>iPhone and Android</dd></div>
+        <div><dt>Runs on</dt><dd>iPhone · Android coming soon</dd></div>
         <div><dt>Stack</dt><dd>TypeScript, React Native, Expo, Supabase</dd></div>
       </dl>
     </header>
@@ -96,11 +103,9 @@ const shots = [
     margin: 1.5rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: var(--step--1);
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
   }
-  /* A half-filled dot for "in review", alongside the words. */
-  .review::before {
-    content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%;
-    border: 2px solid var(--lamp); background: linear-gradient(90deg, var(--lamp) 50%, transparent 50%); vertical-align: 0.02em;
-  }
+  /* "Live" gets a dot as well as the word, so it never rests on color alone. */
+  .live { color: var(--pine); }
+  .live::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%; background: currentColor; vertical-align: 0.08em; }
   h1 { font-size: var(--step-5); margin-top: 0.5rem; letter-spacing: -0.03em; }
   .summary { font-size: var(--step-1); max-width: 40ch; color: var(--ink-soft); }
   .facts {

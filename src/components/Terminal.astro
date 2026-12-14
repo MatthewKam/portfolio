@@ -45,6 +45,8 @@ const data = {
 <script type="application/json" id="term-data" set:html={JSON.stringify(data)} />
 
 <script>
+  import { checkLive } from './live/health';
+
   type Role = { id: string; company: string; title: string; start: string; end: string | null; kind: string; summary: string; highlights: string[]; stack: string[] };
   type Work = { slug: string; href: string; title: string; company: string; years: string; summary: string };
   type Data = { roles: Role[]; skills: Record<string, string[]>; work: Work[]; contact: { label: string; href: string; external: boolean }[] };
@@ -207,7 +209,8 @@ const data = {
       },
       live: {
         help: 'dashboards running on real-time public data',
-        run: () => {
+        run: async () => {
+          if (!(await checkLive())) { print([dim('Live data is unavailable right now. Try again in a few minutes.')]); return; }
           print([dim('opened '), hi('Live data'), dim('. Press >_ to come back here.')]);
           session.open = false;
           save();
